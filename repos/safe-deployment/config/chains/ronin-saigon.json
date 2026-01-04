@@ -1,0 +1,72 @@
+{
+  "name": "Ronin Saigon Testnet",
+  "chainId": 2021,
+  "rpc": "https://saigon-testnet.roninchain.com/rpc",
+  "explorer": "https://saigon-explorer.roninchain.com",
+  "explorerApiUrl": "https://saigon-explorer.roninchain.com/api",
+  "nativeCurrency": {
+    "name": "RON",
+    "symbol": "RON",
+    "decimals": 18
+  },
+  "faucet": "https://faucet.roninchain.com",
+  "isTestnet": true,
+  "gasPrice": "auto",
+  "gasLimit": 6000000,
+  "confirmations": 2,
+  "blockTime": 3,
+  "deployment": {
+    "safeVersion": "1.4.1",
+    "deploySafeL2": true,
+    "deploymentSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "contracts": [
+      {
+        "name": "SafeL2",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "SafeProxyFactory",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "CompatibilityFallbackHandler",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "CreateCall",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "MultiSend",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "MultiSendCallOnly",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "SignMessageLib",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "SimulateTxAccessor",
+        "deploy": true,
+        "verify": true
+      }
+    ]
+  },
+  "verification": {
+    "enabled": true,
+    "apiKey": "",
+    "apiUrl": "https://saigon-explorer.roninchain.com/api",
+    "delay": 10000
+  }
+}
+

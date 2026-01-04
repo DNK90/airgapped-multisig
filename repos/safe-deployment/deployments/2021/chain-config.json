@@ -1,0 +1,61 @@
+{
+  "chainId": "2021",
+  "chainName": "Ronin Saigon Testnet",
+  "shortName": "ronin-saigon",
+  "l2": true,
+  "description": "Ronin Saigon Testnet - Safe Deployment",
+  "rpcUri": {
+    "authentication": "NO_AUTHENTICATION",
+    "value": "https://saigon-testnet.roninchain.com/rpc"
+  },
+  "safeAppsRpcUri": {
+    "authentication": "NO_AUTHENTICATION",
+    "value": "https://saigon-testnet.roninchain.com/rpc"
+  },
+  "publicRpcUri": {
+    "authentication": "NO_AUTHENTICATION",
+    "value": "https://saigon-testnet.roninchain.com/rpc"
+  },
+  "blockExplorerUriTemplate": {
+    "address": "https://saigon-explorer.roninchain.com/address/{{address}}",
+    "txHash": "https://saigon-explorer.roninchain.com/tx/{{txHash}}",
+    "api": "https://saigon-explorer.roninchain.com/api"
+  },
+  "nativeCurrency": {
+    "name": "RON",
+    "symbol": "RON",
+    "decimals": 18,
+    "logoUri": "https://safe-transaction-assets.staging.5afe.dev/chains/2020/currency_logo.png"
+  },
+  "transactionService": "https://safe-transaction-ronin-saigon.safe.global",
+  "theme": {
+    "textColor": "#001428",
+    "backgroundColor": "#E8E7E6"
+  },
+  "ensRegistryAddress": null,
+  "gasPrice": [],
+  "disabledWallets": [],
+  "features": [
+    "CONTRACT_INTERACTION",
+    "DOMAIN_LOOKUP",
+    "EIP1271",
+    "EIP1559",
+    "SAFE_APPS",
+    "SAFE_TX_GAS_OPTIONAL",
+    "TX_SIMULATION"
+  ],
+  "contracts": {
+    "safeSingletonAddress": "0xB764E37F9e5460826897Cd7476b5Ed95cf3929f4",
+    "safeProxyFactoryAddress": "0x88dd1A82B1f686d10D59df8CDDeb3050ffe34A92",
+    "multiSendAddress": "0x13204446F87CeF9C30a22c4869CfD434C764E158",
+    "multiSendCallOnlyAddress": "0xfb10f913aF7b26938e1599cc53326C93422052BB",
+    "fallbackHandlerAddress": "0x1041dbf0f228C6d0202fa16094cDA72B7Cf95399",
+    "signMessageLibAddress": "0xA396DE48Ef5A58Cc93e770ED6765b6Fc75Abc7B6",
+    "createCallAddress": "0x4d4cd32EaD549424AD279F28E5abC978A368b5E5",
+    "simulateTxAccessorAddress": "0xd3f8034Cfd2ee423380E72EC799364bF921A0A72",
+    "safeWebAuthnSignerFactoryAddress": null,
+    "safeSingletonL2Address": "0xB764E37F9e5460826897Cd7476b5Ed95cf3929f4",
+    "safeProxyFactoryL2Address": "0x88dd1A82B1f686d10D59df8CDDeb3050ffe34A92"
+  }
+}
+

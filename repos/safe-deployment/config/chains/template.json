@@ -1,0 +1,72 @@
+{
+  "name": "TEMPLATE - Copy and customize for your chain",
+  "chainId": 0,
+  "rpc": "https://rpc.example.com",
+  "explorer": "https://explorer.example.com",
+  "explorerApiUrl": "https://explorer.example.com/api",
+  "nativeCurrency": {
+    "name": "Token Name",
+    "symbol": "TKN",
+    "decimals": 18
+  },
+  "faucet": "",
+  "isTestnet": false,
+  "gasPrice": "auto",
+  "gasLimit": 6000000,
+  "confirmations": 2,
+  "blockTime": 3,
+  "deployment": {
+    "safeVersion": "1.4.1",
+    "deploySafeL2": true,
+    "deploymentSalt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "contracts": [
+      {
+        "name": "SafeL2",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "SafeProxyFactory",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "CompatibilityFallbackHandler",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "CreateCall",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "MultiSend",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "MultiSendCallOnly",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "SignMessageLib",
+        "deploy": true,
+        "verify": true
+      },
+      {
+        "name": "SimulateTxAccessor",
+        "deploy": true,
+        "verify": true
+      }
+    ]
+  },
+  "verification": {
+    "enabled": true,
+    "apiKey": "",
+    "apiUrl": "",
+    "delay": 10000
+  }
+}
+

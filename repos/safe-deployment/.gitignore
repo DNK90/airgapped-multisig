@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+yarn.lock
+package-lock.json
+
+# Environment variables
+.env
+.env.local
+
+# Hardhat
+cache/
+artifacts/
+typechain-types/
+
+# Deployments (commit these to track deployment history)
+# deployments/
+
+# Logs
+*.log
+deployment.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+

@@ -1,0 +1,56 @@
+{
+  "chainId": "2021",
+  "network": "ronin-saigon",
+  "deployedAt": "2026-01-03T10:01:17.377Z",
+  "deployer": "0x09a8f028Ec27F69fc3F606953efa55a6c596372D",
+  "contracts": {
+    "SafeL2": {
+      "address": "0xB764E37F9e5460826897Cd7476b5Ed95cf3929f4",
+      "txHash": "0x977b1a334d44200be73cd52fe45a58a0ca713ed01b5dbf4d23829ec1ec6d092e",
+      "blockNumber": 44561375,
+      "gasUsed": "2726371"
+    },
+    "SafeProxyFactory": {
+      "address": "0x88dd1A82B1f686d10D59df8CDDeb3050ffe34A92",
+      "txHash": "0x3da90ec88e6c2e21bf1b121907453bce512ad6e049fb6ad0f92e7ac9d363ea4c",
+      "blockNumber": 44561378,
+      "gasUsed": "497001"
+    },
+    "CompatibilityFallbackHandler": {
+      "address": "0x1041dbf0f228C6d0202fa16094cDA72B7Cf95399",
+      "txHash": "0x16365c1488184f5eb09d2bca67352c263f97e7b439310420052508cdfa8975a0",
+      "blockNumber": 44561381,
+      "gasUsed": "1004926"
+    },
+    "CreateCall": {
+      "address": "0x4d4cd32EaD549424AD279F28E5abC978A368b5E5",
+      "txHash": "0xc1699ccf4fc717104db81ece261565f6a37d73c3b008b785b74b99816fc75c40",
+      "blockNumber": 44561384,
+      "gasUsed": "226982"
+    },
+    "MultiSend": {
+      "address": "0x13204446F87CeF9C30a22c4869CfD434C764E158",
+      "txHash": "0x5daee349fbe962055166dfc3bdee0096ed5b230b9e547b663d1def0abc281219",
+      "blockNumber": 44561387,
+      "gasUsed": "184557"
+    },
+    "MultiSendCallOnly": {
+      "address": "0xfb10f913aF7b26938e1599cc53326C93422052BB",
+      "txHash": "0x4e5a8c31214c83474b00110bb23589af27de9ec19ecdb908ee8392d13ecd7e63",
+      "blockNumber": 44561390,
+      "gasUsed": "149137"
+    },
+    "SignMessageLib": {
+      "address": "0xA396DE48Ef5A58Cc93e770ED6765b6Fc75Abc7B6",
+      "txHash": "0x40323dc2a52496723722ff28a92287c49fd3e08b8e045884569c963cd0b86b0a",
+      "blockNumber": 44561393,
+      "gasUsed": "250682"
+    },
+    "SimulateTxAccessor": {
+      "address": "0xd3f8034Cfd2ee423380E72EC799364bF921A0A72",
+      "txHash": "0xda3007309766504a84715c0147659c968129b4a69a5e5d8d731ed18f9c07474b",
+      "blockNumber": 44561397,
+      "gasUsed": "238190"
+    }
+  }
+}
