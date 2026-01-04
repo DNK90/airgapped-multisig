@@ -1,0 +1,137 @@
+/**
+ * Safe Nonce Service
+ *
+ * Fetch current nonce from Safe Transaction Service or directly from contract
+ */
+
+import { ethers } from 'ethers'
+
+// Default Safe Transaction Service URLs (fallback if env not set)
+const DEFAULT_SAFE_TRANSACTION_SERVICE_URLS: Record<number, string> = {
+  1: 'https://safe-transaction-mainnet.safe.global',
+  5: 'https://safe-transaction-goerli.safe.global',
+  11155111: 'https://safe-transaction-sepolia.safe.global',
+  100: 'https://safe-transaction-gnosis-chain.safe.global',
+  137: 'https://safe-transaction-polygon.safe.global',
+  42161: 'https://safe-transaction-arbitrum.safe.global',
+  10: 'https://safe-transaction-optimism.safe.global',
+  8453: 'https://safe-transaction-base.safe.global',
+  43114: 'https://safe-transaction-avalanche.safe.global',
+  56: 'https://safe-transaction-bsc.safe.global',
+}
+
+/**
+ * Get Safe Transaction Service URL from environment variable or use default
+ */
+function getSafeTransactionServiceUrl(chainId: number): string | undefined {
+  // Try to get from environment variable first
+  const envUrl = process.env.NEXT_PUBLIC_SAFE_TRANSACTION_SERVICE_URL
+
+  if (envUrl) {
+    return envUrl
+  }
+
+  // Fallback to default URLs
+  return DEFAULT_SAFE_TRANSACTION_SERVICE_URLS[chainId]
+}
+
+export class SafeNonceService {
+  /**
+   * Get current nonce from Safe Transaction Service API
+   */
+  static async getNonceFromAPI(safeAddress: string, chainId: number): Promise<number> {
+    const serviceUrl = getSafeTransactionServiceUrl(chainId)
+
+    if (!serviceUrl) {
+      throw new Error(`Chain ID ${chainId} not supported by Safe Transaction Service`)
+    }
+
+    try {
+      const response = await fetch(`${serviceUrl}/api/v1/safes/${safeAddress}/`)
+
+      if (!response.ok) {
+        throw new Error(`Failed to fetch Safe info: ${response.statusText}`)
+      }
+
+      const data = await response.json()
+      return data.nonce
+    } catch (error) {
+      console.error('Failed to get nonce from API:', error)
+      throw new Error('Could not fetch nonce from Safe Transaction Service')
+    }
+  }
+
+  // ...existing code...
+
+  /**
+   * Get current nonce directly from Safe contract
+   * Requires a provider (ethers.js)
+   */
+  static async getNonceFromContract(
+    safeAddress: string,
+    provider: ethers.Provider
+  ): Promise<number> {
+    try {
+      const safeContract = new ethers.Contract(
+        safeAddress,
+        ['function nonce() view returns (uint256)'],
+        provider
+      )
+
+      const nonce = await safeContract.nonce()
+      return Number(nonce)
+    } catch (error) {
+      console.error('Failed to get nonce from contract:', error)
+      throw new Error('Could not read nonce from Safe contract')
+    }
+  }
+
+  /**
+   * Get current nonce (tries API first, falls back to contract if available)
+   */
+  static async getCurrentNonce(
+    safeAddress: string,
+    chainId: number,
+    provider?: ethers.Provider
+  ): Promise<number> {
+    // Validate address
+    if (!ethers.isAddress(safeAddress)) {
+      throw new Error('Invalid Safe address')
+    }
+
+    // Try API first (faster and doesn't require provider)
+    try {
+      return await this.getNonceFromAPI(safeAddress, chainId)
+    } catch (apiError) {
+      console.warn('API fetch failed, trying contract...', apiError)
+
+      // Fallback to contract if provider is available
+      if (provider) {
+        try {
+          return await this.getNonceFromContract(safeAddress, provider)
+        } catch (contractError) {
+          console.error('Contract fetch also failed:', contractError)
+          throw new Error('Could not fetch nonce from API or contract')
+        }
+      }
+
+      // No provider available, re-throw API error
+      throw apiError
+    }
+  }
+
+  /**
+   * Check if chain is supported by Transaction Service
+   */
+  static isSupportedChain(chainId: number): boolean {
+    return !!getSafeTransactionServiceUrl(chainId)
+  }
+
+  /**
+   * Get list of supported chains
+   */
+  static getSupportedChains(): number[] {
+    return Object.keys(DEFAULT_SAFE_TRANSACTION_SERVICE_URLS).map(Number)
+  }
+}
+
